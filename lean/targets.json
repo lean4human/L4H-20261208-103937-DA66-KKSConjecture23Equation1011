@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-103937-DA66-KKSConjecture23Equation1011",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $x\\in\\mathbb{Q}$ and $p\\in\\mathbb{Z}$, use the generalized binomial coefficient in (1.2), with the empty product equal to $1$.\n\n$$\n\\binom{x}{p}=\n\\begin{cases}\nx(x-1)\\cdots(x-p+1)/p!, & p\\ge 0,\\\\\n0, & p<0.\n\\end{cases}\n$$\n\nFor integers $\\alpha,\\beta,\\gamma,\\delta$ and a positive integer $m$, define the rational determinant\n\n$$\nG_{\\alpha,\\beta,\\gamma,\\delta}(m)=\n\\det_{0\\le i,j\\le m-1}\\left(\n2^{i+\\beta}\\binom{i+4j+\\gamma}{4j+\\alpha}\n+\\binom{-i+4j+\\delta}{4j+\\alpha}\n\\right).\n$$\n\nProve that for every integer $n\\ge 3$ the following identity holds.\n\n$$\nG_{1,1,0,-2}(n)\n=-\\frac{1}{49}G_{2,3,0,-6}(n)\n=-\\frac{2}{7}G_{6,4,5,-3}(n-1)\n=-\\frac{4}{5577}G_{7,6,5,-7}(n-1).\n$$",
+          "title": "Koutschan–Krattenthaler–Schlosser Conjecture 23, equation (10.11) on shifted determinants",
+          "value": "The identity relates four shifted binomial determinant families by explicit rational factors. It lets one evaluation determine the other three at the matching sizes and connects matrices of consecutive orders."
+        },
+        "zh": {
+          "statement": "对 $x\\in\\mathbb{Q}$ 和 $p\\in\\mathbb{Z}$，采用式 (1.2) 的广义二项式系数约定，空积取 $1$。\n\n$$\n\\binom{x}{p}=\n\\begin{cases}\nx(x-1)\\cdots(x-p+1)/p!, & p\\ge 0,\\\\\n0, & p<0.\n\\end{cases}\n$$\n\n对整数 $\\alpha,\\beta,\\gamma,\\delta$ 及正整数 $m$，定义有理数域上的行列式。\n\n$$\nG_{\\alpha,\\beta,\\gamma,\\delta}(m)=\n\\det_{0\\le i,j\\le m-1}\\left(\n2^{i+\\beta}\\binom{i+4j+\\gamma}{4j+\\alpha}\n+\\binom{-i+4j+\\delta}{4j+\\alpha}\n\\right).\n$$\n\n证明对每个整数 $n\\ge 3$，下列等式成立。\n\n$$\nG_{1,1,0,-2}(n)\n=-\\frac{1}{49}G_{2,3,0,-6}(n)\n=-\\frac{2}{7}G_{6,4,5,-3}(n-1)\n=-\\frac{4}{5577}G_{7,6,5,-7}(n-1).\n$$",
+          "title": "Koutschan–Krattenthaler–Schlosser 猜想 23 式 (10.11) 的带平移参数行列式恒等式",
+          "value": "这条恒等式以明确的有理系数联系四个带平移参数的二项式行列式族。求出其中一项即可得到其余三项在相应阶数的值，并可在相邻阶数的矩阵之间转换。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Christoph Koutschan",
+          "Christian Krattenthaler",
+          "Michael J. Schlosser"
+        ],
+        "locator": "arXiv:2401.08481v1, §10, Conjecture 23, equation (10.11), printed and PDF p. 33.",
+        "path": "README.md",
+        "prior_credit": "Koutschan, Krattenthaler and Schlosser posed this chain in Conjecture 23. Their Proposition 22, equation (10.3), proves the block relation between the first determinant and the auxiliary family G₅,₂,₅,₁. The cited TrureTuring declaration KoutschanKrattenthalerSchlosserTenEleven.result proves all three equalities for every n ≥ 3.",
+        "revision": "a362f80b0ddd4de72e92d3c1306704ab5dbc35ce",
+        "sha256": "fa8472f96e596c572f88d6348c3977b16a23e5d05743d41a2450d5d516ba094e"
+      },
+      "state": "preparing",
+      "target_digest": "23bc27d31a40c90147071a18eadf39f45c47f5033bf71b978ec4fb26b7c61d88"
+    }
+  }
 }
