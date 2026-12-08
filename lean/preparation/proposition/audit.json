@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At p = 0 the empty product gives 1. Negative upper arguments are allowed, including binom(-2,2) = 3.",
+      "clause": "generalized-binomial",
+      "conclusion": "Both branches of the generalized binomial convention agree with §1, equation (1.2), on the arguments used in equation (10.11).",
+      "definitions": "The negative branch is zero. In the other branch p.toNat is the same nonnegative index. Ring.choose evaluates the descending Pochhammer polynomial at x divided by p!.",
+      "dependencies": "Mathlib Ring.choose_eq_smul and the descending Pochhammer formula.",
+      "hypotheses": "There is no sign condition on x. The comparison p < 0 selects the expression.",
+      "nonvacuity": "The term with i = j = 0 in the first family uses upper argument -2 in the second summand.",
+      "quantifiers": "Every rational upper argument x and every integer lower argument p.",
+      "scope_and_credit": "This is the convention stated by Koutschan, Krattenthaler and Schlosser in (1.2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin m runs from zero through m−1. Rational integer powers also define the negative exponents allowed by arbitrary β.",
+      "clause": "shifted-determinant",
+      "conclusion": "Matrix.of and Matrix.det form the rational determinant of exactly the displayed entries.",
+      "definitions": "The row is i and the column is j. The first term is multiplied by 2 to the integer power i+β. The second upper argument is -i+4j+δ. Both lower arguments are 4j+α.",
+      "dependencies": "The generalized binomial coefficient of (1.2), rational integer powers and the Mathlib determinant.",
+      "hypotheses": "Each size appearing in (10.11) is positive. The integer shifts are instantiated separately in each determinant.",
+      "nonvacuity": "At n = 3 the four matrix sizes are 3, 3, 2 and 2.",
+      "quantifiers": "The determinant is defined for integer shifts and applied to positive sizes. Each entry ranges over one row and one column in Fin m.",
+      "scope_and_credit": "This is the authors’ shifted G family introduced on p. 32 immediately before Proposition 22.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 both n and n−1 are in the positive size range.",
+      "clause": "size-quantifier",
+      "conclusion": "The implication concludes the conjunction of the three adjacent equalities.",
+      "definitions": "The argument n is the matrix size. Under the bound, natural subtraction n−1 gives the ordinary positive integer size.",
+      "dependencies": "The sentence on p. 33 introducing equations (10.10)–(10.12).",
+      "hypotheses": "The sole bound is 3 ≤ n, which applies to all three equalities.",
+      "nonvacuity": "The bound is attained by n = 3 and has arbitrarily large instances.",
+      "quantifiers": "For every natural n, subject to 3 ≤ n. This is equivalent to quantifying over every integer n ≥ 3.",
+      "scope_and_credit": "The n ≥ 3 sentence gives the range of this part of Conjecture 23. The preceding product formulas (10.5)–(10.9) have their own range n ≥ 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both matrices have size 3 at the lower bound.",
+      "clause": "first-equality",
+      "conclusion": "The first conjunct gives the relative factor −1/49 exactly.",
+      "definitions": "The four shifts are (1,1,0,−2) on the left and (2,3,0,−6) on the right.",
+      "dependencies": "The matrix definition on p. 32 and generalized binomial convention (1.2) on p. 1.",
+      "hypotheses": "Both matrix sizes are n, with the common lower bound of 3.",
+      "nonvacuity": "At n = 3 the raw values are −256 and 12544, which agree after scaling.",
+      "quantifiers": "For every n ≥ 3 under the common size quantifier.",
+      "scope_and_credit": "First link of (10.11). Proposition 22, equation (10.3), links the first family to the auxiliary G_{5,2,5,1} and addresses a separate identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n = 3 comparison uses sizes 3 and 2.",
+      "clause": "second-equality",
+      "conclusion": "The second conjunct compares the terms with rational factors −1/49 and −2/7.",
+      "definitions": "The shifts are (2,3,0,−6) on the left and (6,4,5,−3) on the right.",
+      "dependencies": "The matrix definition on p. 32 and generalized binomial convention (1.2) on p. 1.",
+      "hypotheses": "The matrix sizes are n and n−1.",
+      "nonvacuity": "At n = 3 the raw values are 12544 and 896, with common scaled value −256.",
+      "quantifiers": "For every n ≥ 3 under the common size quantifier.",
+      "scope_and_credit": "Second link of equation (10.11), carrying the displayed change of size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 both matrices have size 2.",
+      "clause": "third-equality",
+      "conclusion": "The third conjunct gives the final scaled equality with factors −2/7 and −4/5577.",
+      "definitions": "The shifts are (6,4,5,−3) on the left and (7,6,5,−7) on the right.",
+      "dependencies": "The matrix definition on p. 32 and generalized binomial convention (1.2) on p. 1.",
+      "hypotheses": "Both matrix sizes are n−1, so they are at least 2.",
+      "nonvacuity": "At n = 3 their raw values are 896 and 356928, with common scaled value −256.",
+      "quantifiers": "For every n ≥ 3 under the common size quantifier.",
+      "scope_and_credit": "Third link of equation (10.11), completing all four terms.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9c837ca623db25348fe43de2cd07e3dd726dd2e0574081759b3e7d0d8bb70773",
+  "repository": "lean4human/L4H-20261208-103937-DA66-KKSConjecture23Equation1011",
+  "reviewer_operation": "site-review-tnaEk5jevqZOpsgJYEBVkA6inP2MJbbzMRNIBEQUpk0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper gives one four-term chain under its n ≥ 3 quantifier. The frozen manuscript and Lean file preserve every shift, sign, coefficient, size and link. Its two determinant summands use the same indices as the paper, and Ring.choose retains the descending-product convention including negative upper arguments. The bounded integer sizes correspond bijectively to the bounded natural sizes. The adjacent comparisons reproduce the chain by transitivity. Proposition 22 proves the separate auxiliary relation used by the later proof. The original text leaves (10.11) as a conjecture. The fixed TrureTuring declaration proves the entire chain with the same definitions and bound.",
+  "source_digest": "fa8472f96e596c572f88d6348c3977b16a23e5d05743d41a2450d5d516ba094e",
+  "target_id": "proposition"
+}
