@@ -24,6 +24,30 @@
           "value": "这条恒等式以明确的有理系数联系四个带平移参数的二项式行列式族。求出其中一项即可得到其余三项在相应阶数的值，并可在相邻阶数的矩阵之间转换。"
         }
       },
+      "review": {
+        "boundary_cases": "The least admissible size is n = 3, giving determinant sizes 3 and 2. Binomial lower index zero gives 1 and negative lower indices give zero.",
+        "correspondence": {
+          "conclusion": "The four scaled values are equal in order. The scaling factors are 1, −1/49, −2/7 and −4/5577.",
+          "correspondence": "The Fin indices preserve zero-based row and column ranges. The lower bound identifies the integer and natural size formulations and preserves subtraction by one. Transitivity of equality identifies the chain with the conjunction of the three adjacent comparisons.",
+          "definitions": "The rational entries use the full generalized binomial convention, integer powers of two, four integer shifts, and row and column indices in Fin m.",
+          "hypotheses": "The four determinants are evaluated at n, n, n−1 and n−1, where n is any integer at least 3.",
+          "reviewer": "site-review-tnaEk5jevqZOpsgJYEBVkA6inP2MJbbzMRNIBEQUpk0",
+          "scope": "The complete chain (10.11) is one subquestion. Equations (10.5)–(10.9) ask for product evaluations, (10.10) uses other families, and (10.12) uses a different pair of families. Equation (10.7) shares the first determinant and asks for its product formula.",
+          "source_statement": "Koutschan, Krattenthaler and Schlosser, arXiv:2401.08481v1, §10, Conjecture 23, equation (10.11), printed and PDF p. 33. The definition of G is on p. 32 and equation (1.2) on p. 1."
+        },
+        "dependencies": "Equations (1.2) and (10.11) and the original definition of G specify the target. The later fixed TrureTuring result provides the proof of the universal chain.",
+        "domains": "All arithmetic in the displayed formula lies in ℚ, including generalized binomial values and ratios. The terms have integral inputs to the binomial and the claim is equivalent after embedding in ℝ.",
+        "evidence": {
+          "audit_sha256": "d2e5ab8e4dca4f606e734511956aa4a55335e509570a869a474bad52034d6cc7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9c837ca623db25348fe43de2cd07e3dd726dd2e0574081759b3e7d0d8bb70773"
+        },
+        "nonvacuity": "Independent exact expansion at n = 3 gives four scaled values equal to −256. The bound permits all larger natural sizes.",
+        "preparer": "site-publication-a362f80b0ddd4de72e92d3c1306704ab5dbc35ce",
+        "reviewer": "site-review-tnaEk5jevqZOpsgJYEBVkA6inP2MJbbzMRNIBEQUpk0",
+        "source_sha256": "fa8472f96e596c572f88d6348c3977b16a23e5d05743d41a2450d5d516ba094e",
+        "target_digest": "23bc27d31a40c90147071a18eadf39f45c47f5033bf71b978ec4fb26b7c61d88"
+      },
       "source": {
         "authors": [
           "Christoph Koutschan",
@@ -36,7 +60,7 @@
         "revision": "a362f80b0ddd4de72e92d3c1306704ab5dbc35ce",
         "sha256": "fa8472f96e596c572f88d6348c3977b16a23e5d05743d41a2450d5d516ba094e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "23bc27d31a40c90147071a18eadf39f45c47f5033bf71b978ec4fb26b7c61d88"
     }
   }
